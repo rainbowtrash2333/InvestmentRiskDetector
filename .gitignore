@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project — browser profile (contains login cookies)
+Scraping/.chrome-profile/
+
+# Project — downloaded CfT Chrome (large binaries)
+Scraping/.chrome-for-testing/
+
+# Project — crawled data
+Scraping/data/output/*.csv
+
+# Project — logs
+Scraping/logs/*.log
+
+# Archived old project
+archived/
+
+# OpenCode workspace config
+.omo/
+
+# Windows zone identifier ADS
+*:Zone.Identifier

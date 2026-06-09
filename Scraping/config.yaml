@@ -1,0 +1,39 @@
+# ============================================================
+# 企查查 qcc.com 爬虫配置 / QCC Crawler Configuration
+# ============================================================
+#
+# Cookie 获取方式:
+#   1. 浏览器打开 https://www.qcc.com 并登录
+#   2. F12 → Application → Cookies → 选中任一 cookie
+#   3. 复制 Request Headers 中 Cookie: 后面的完整字符串
+#   4. 粘贴到下方 auth.cookie_string 中
+#   5. Cookie 有效期约 6 个月
+
+auth:
+  cookie_string: ""
+  # 直接粘贴浏览器的 Cookie 字符串, 格式:
+  # "QCCSESSID=xxx; qcc_did=xxx; _c_WBKFRo=xxx; acw_tc=xxx"
+  # 示例: "QCCSESSID=26871ad44ed8a29d5e8d939233; qcc_did=c0970aff-b6a7-41ee-bf94-c19dceb346b4; acw_tc=..."
+
+  # 会话验证 URL
+  verify_url: "https://www.qcc.com"
+
+crawler:
+  qcc:
+    request:
+      timeout: 30
+      max_retries: 3
+      retry_backoff: [2, 5, 10]
+
+    anti_bot:
+      delay_min: 1.0
+      delay_max: 3.0
+
+    batch:
+      input_dir: "data/input"
+      output_dir: "data/output"
+      keyword_column: "keyword"
+
+    logging:
+      console_level: "INFO"
+      file_level: "DEBUG"
